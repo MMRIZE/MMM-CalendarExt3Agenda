@@ -69,12 +69,12 @@ function getEventsByDate({ events, startTime, dayCounts }) {
 
   const startDay = new Date(+startTime).setHours(0, 0, 0, 0)
   const days = Array.from(groupedByDate.keys()).sort()
-  const position = days.findIndex((d) => d >= startDay)
+  const position = days.findIndex(d => d >= startDay)
 
   return days.slice(position, position + dayCounts).map((d) => {
     return {
       date: d,
-      events: groupedByDate.get(d)
+      events: groupedByDate.get(d),
     }
   })
 }
@@ -93,16 +93,16 @@ Module.register('MMM-CalendarExt3Agenda', {
     cellDateOptions: {
       month: 'short',
       day: 'numeric',
-      weekday: 'long'
+      weekday: 'long',
     },
     eventTimeOptions: {
-      timeStyle: 'short'
+      timeStyle: 'short',
     },
     eventFilter: () => { return true },
     eventTransformer: (ev) => { return ev },
     displayRepeatingCountTitle: true,
     refreshInterval: 1000 * 60 * 30,
-    waitFetch: 1000 *  5,
+    waitFetch: 1000 * 5,
     animationSpeed: 1000,
     useSymbol: true,
     useWeather: true,
@@ -111,12 +111,12 @@ Module.register('MMM-CalendarExt3Agenda', {
     showMiniMonthCalendarMonths: 1,
     miniMonthTitleOptions: {
       month: 'long',
-      year: 'numeric'
+      year: 'numeric',
     },
     miniMonthWeekdayOptions: {
-      weekday: 'short'
+      weekday: 'short',
     },
-    //notification: 'CALENDAR_EVENTS',
+    // notification: 'CALENDAR_EVENTS',
     weatherNotification: 'WEATHER_UPDATED',
     weatherPayload: (payload) => { return payload },
     eventNotification: 'CALENDAR_EVENTS',
@@ -125,11 +125,11 @@ Module.register('MMM-CalendarExt3Agenda', {
     weekends: [],
 
     skipDuplicated: true,
-    relativeNamedDayStyle: "narrow", // "narrow" or "short" or "long"
+    relativeNamedDayStyle: 'narrow', // "narrow" or "short" or "long"
     showMultidayEventsOnce: false,
     multidayRangeLabelOptions: {
       month: 'short',
-      day: 'numeric'
+      day: 'numeric',
     },
   },
 
@@ -145,12 +145,12 @@ Module.register('MMM-CalendarExt3Agenda', {
   },
 
   socketNotificationReceived: function (notification, payload) {
-    if (notification !== "CX3A_FUNCTIONS_RESTORED") return
+    if (notification !== 'CX3A_FUNCTIONS_RESTORED') return
     if (payload.identifier !== this.identifier) return
 
-    const configKeys = ["preProcessor", "eventTransformer", "eventFilter", "eventSorter"]
-    const notificationKeys = ["eventPayload", "weatherPayload"]
-    const preamble = payload.variablePreamble || ""
+    const configKeys = ['preProcessor', 'eventTransformer', 'eventFilter', 'eventSorter']
+    const notificationKeys = ['eventPayload', 'weatherPayload']
+    const preamble = payload.variablePreamble || ''
 
     for (const key of [...configKeys, ...notificationKeys]) {
       if (!payload.functions[key]) continue
@@ -158,10 +158,10 @@ Module.register('MMM-CalendarExt3Agenda', {
         // Create a function factory that first evaluates the variable preamble
         // (declaring all variables in its scope), then returns the callback function.
         // The callback function now has access to those variables through closure.
-        const fnFactory = new Function(preamble + "\nreturn " + payload.functions[key])
+        const fnFactory = new Function(preamble + '\nreturn ' + payload.functions[key])
         const fn = fnFactory()
 
-        if (typeof fn !== "function") continue
+        if (typeof fn !== 'function') continue
         if (configKeys.includes(key)) {
           this.activeConfig[key] = fn
           this.originalConfig[key] = fn
@@ -169,7 +169,8 @@ Module.register('MMM-CalendarExt3Agenda', {
         if (notificationKeys.includes(key)) {
           this.notifications[key] = fn
         }
-      } catch (error) {
+      }
+      catch (error) {
         Log.warn(`[CX3A] Could not restore config function "${key}":`, error.message)
       }
     }
@@ -181,13 +182,13 @@ Module.register('MMM-CalendarExt3Agenda', {
     const fallbackWeekInfo = {
       firstDay: 1,
       minimalDays: 4,
-      weekend: [6, 7]
+      weekend: [6, 7],
     }
 
-    options.locale = Intl.getCanonicalLocales(options.locale ?? config?.locale ?? config?.language)?.[ 0 ] ?? ''
+    options.locale = Intl.getCanonicalLocales(options.locale ?? config?.locale ?? config?.language)?.[0] ?? ''
     const weekInfo = {
       ...fallbackWeekInfo,
-      ...(new Intl.Locale(options.locale).weekInfo ?? {})
+      ...(new Intl.Locale(options.locale).weekInfo ?? {}),
     }
     const weekends = (Array.isArray(options.weekends) && options.weekends.length)
       ? options.weekends
@@ -209,7 +210,7 @@ Module.register('MMM-CalendarExt3Agenda', {
     this.originalConfig = { ...this.activeConfig }
 
     this.eventPool = new Map() // All the events
-    //this.storedEvents = [] // regularized active events
+    // this.storedEvents = [] // regularized active events
     this.forecast = []
 
     this.refreshTimer = null
@@ -219,7 +220,7 @@ Module.register('MMM-CalendarExt3Agenda', {
       this._functionsReady = resolve
       setTimeout(resolve, 5000)
     })
-    this.sendSocketNotification("CX3A_REGISTER", { identifier: this.identifier })
+    this.sendSocketNotification('CX3A_REGISTER', { identifier: this.identifier })
 
     const _domCreated = new Promise((resolve) => {
       this._domReady = resolve
@@ -288,7 +289,7 @@ Module.register('MMM-CalendarExt3Agenda', {
     }
   },
 
-  notificationReceived: function(notification, payload, sender) {
+  notificationReceived: function (notification, payload, sender) {
     if (notification === this.notifications.eventNotification) {
       const convertedPayload = this.notifications.eventPayload(payload)
       this.eventPool.set(sender.identifier, JSON.parse(JSON.stringify(convertedPayload)))
@@ -305,9 +306,9 @@ Module.register('MMM-CalendarExt3Agenda', {
     this._handleConfigNotification(notification, payload)
   },
 
-  getDom: function() {
+  getDom: function () {
     let dom = document.createElement('div')
-    dom.innerHTML = ""
+    dom.innerHTML = ''
     dom.classList.add('bodice', 'CX3A_' + this.instanceId, 'CX3A')
     if (this.activeConfig.displayRepeatingCountTitle) dom.classList.add('displayRepeatingCountTitle')
     if (this.activeConfig.fontSize) dom.style.setProperty('--fontsize', this.activeConfig.fontSize)
@@ -339,15 +340,16 @@ Module.register('MMM-CalendarExt3Agenda', {
       const ebd = getEventsByDate({
         events: targetEvents,
         startTime: boc,
-        dayCounts: options.onlyEventDays
+        dayCounts: options.onlyEventDays,
       })
-      dateIndex = ebd.map((e) => e.date)
+      dateIndex = ebd.map(e => e.date)
       events = [...ebd.reduce((reduced, cur) => {
         for (const e of cur.events) reduced.add(e)
         return reduced
       }, new Set())]
-    } else {
-      events = targetEvents.filter((ev) => !(ev.endDate <= boc || ev.startDate >= eoc))
+    }
+    else {
+      events = targetEvents.filter(ev => !(ev.endDate <= boc || ev.startDate >= eoc))
       for (let i = options.startDayIndex; i <= options.endDayIndex; i++) {
         dateIndex.push(getRelativeDate(baseDate, i).getTime())
       }
@@ -370,7 +372,7 @@ Module.register('MMM-CalendarExt3Agenda', {
       'date_' + tm.getDate(),
       'weekday_' + tm.getDay(),
       'seq_' + seq,
-      'week_' + getWeekNo(tm, options)
+      'week_' + getWeekNo(tm, options),
     )
     options.weekends.forEach((w, i) => {
       if (tm.getDay() % 7 === w % 7) cell.classList.add('weekend', 'weekend_' + (i + 1))
@@ -386,13 +388,14 @@ Module.register('MMM-CalendarExt3Agenda', {
     const relativeDayStyle = options.relativeNamedDayStyle ?? 'narrow'
     const p = new Intl.RelativeTimeFormat(options.locale, { style: relativeDayStyle, numeric: 'auto' })
     const pv = new Intl.RelativeTimeFormat(options.locale, { style: relativeDayStyle, numeric: 'always' })
-    if (p.format(gap, "day") !== pv.format(gap, "day")) {
+    if (p.format(gap, 'day') !== pv.format(gap, 'day')) {
       dayDom.classList.add('relativeDay', 'relativeNamedDay')
-    } else {
+    }
+    else {
       dayDom.classList.add('relativeDay')
     }
     dayDom.classList.add('relativeDayGap_' + gap)
-    dayDom.innerHTML = p.formatToParts(gap, "day").reduce((prev, cur, curIndex) => {
+    dayDom.innerHTML = p.formatToParts(gap, 'day').reduce((prev, cur, curIndex) => {
       return prev + `<span class="dateParts ${cur.type} seq_${curIndex} unit_${cur?.unit ?? 'none'}">${cur.value}</span>`
     }, '')
     m.appendChild(dayDom)
@@ -413,7 +416,7 @@ Module.register('MMM-CalendarExt3Agenda', {
 
     const s = document.createElement('div')
     s.classList.add('cellHeaderSub')
-    const forecasted = this.forecast.find((e) => getDateKey(tm) === e.dateId)
+    const forecasted = this.forecast.find(e => getDateKey(tm) === e.dateId)
     makeWeatherDOM(s, forecasted)
     h.appendChild(s)
 
@@ -440,7 +443,7 @@ Module.register('MMM-CalendarExt3Agenda', {
       const eotm = new Date(tm.getFullYear(), tm.getMonth(), tm.getDate(), 23, 59, 59, 999)
       const dayDom = this._makeCellDom(tm, i, options, helpers)
       const body = dayDom.getElementsByClassName('cellBody')[0]
-      const visibleEvents = events.filter((ev) => isEventOverlapping(ev, tm.getTime(), eotm.getTime())).filter((ev) => {
+      const visibleEvents = events.filter(ev => isEventOverlapping(ev, tm.getTime(), eotm.getTime())).filter((ev) => {
         const displayDayTime = getDisplayDayTimeForEvent(ev, options.showMultidayEventsOnce, viewStartTime)
         if (displayDayTime === null) return true
         return isSameDate(new Date(displayDayTime), tm)
@@ -451,7 +454,7 @@ Module.register('MMM-CalendarExt3Agenda', {
       if (eventCounts === 0 && options.onlyEventDays >= 1) continue
       if (eventCounts === 0) dayDom.classList.add('noEvents')
 
-      for (const [ key, value ] of Object.entries({ multiday: mvs, fullday: fevs, single: sevs })) {
+      for (const [key, value] of Object.entries({ multiday: mvs, fullday: fevs, single: sevs })) {
         const tDom = document.createElement('div')
         tDom.classList.add(key)
         for (const e of value) {
@@ -535,7 +538,7 @@ Module.register('MMM-CalendarExt3Agenda', {
           (dm.getFullYear() === today.getFullYear()) ? 'thisYear' : null,
           (dm.getMonth() === today.getMonth()) ? 'thisMonth' : null,
           ...thisWeek,
-          (dm.getTime() === new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime()) ? 'today' : null
+          (dm.getTime() === new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime()) ? 'today' : null,
         )
         options.weekends.forEach((w, ix) => {
           if (dm.getDay() % 7 === w % 7) dc.classList.add('weekend', 'weekend_' + (ix + 1))
@@ -549,7 +552,7 @@ Module.register('MMM-CalendarExt3Agenda', {
         const evs = document.createElement('div')
         evs.classList.add('events')
         const edm = new Date(dm.getFullYear(), dm.getMonth(), dm.getDate(), 23, 59, 59, 999)
-        events.filter((ev) => isEventOverlapping(ev, dm.getTime(), edm.getTime())).sort((a, b) => {
+        events.filter(ev => isEventOverlapping(ev, dm.getTime(), edm.getTime())).sort((a, b) => {
           return ((a.endDate - a.startDate) === (b.endDate - b.startDate))
             ? (a.startDate === b.startDate) ? a.endDate - b.endDate : a.startDate - b.startDate
             : (b.endDate - b.startDate) - (a.endDate - a.startDate)
@@ -580,14 +583,28 @@ Module.register('MMM-CalendarExt3Agenda', {
     const t = new Date(Date.now())
     const baseDate = new Date(t.getFullYear(), t.getMonth(), t.getDate())
     const {
-      isToday, isThisMonth, isThisYear, getWeekNo, makeWeatherDOM,
-      getRelativeDate, prepareEvents, getBeginOfWeek,
-      gapFromToday, renderEventAgenda, regularizeEvents
+      isToday,
+      isThisMonth,
+      isThisYear,
+      getWeekNo,
+      makeWeatherDOM,
+      getRelativeDate,
+      prepareEvents,
+      getBeginOfWeek,
+      gapFromToday,
+      renderEventAgenda,
+      regularizeEvents,
     } = this.library
 
     const helpers = {
-      isToday, isThisMonth, isThisYear, getWeekNo, makeWeatherDOM,
-      getBeginOfWeek, gapFromToday, renderEventAgenda,
+      isToday,
+      isThisMonth,
+      isThisYear,
+      getWeekNo,
+      makeWeatherDOM,
+      getBeginOfWeek,
+      gapFromToday,
+      renderEventAgenda,
     }
 
     dom.innerHTML = ''
@@ -606,8 +623,8 @@ Module.register('MMM-CalendarExt3Agenda', {
       config: options,
       range: [
         new Date(sm.getFullYear(), sm.getMonth() - 1, 1).getTime(),
-        new Date(em.getFullYear(), em.getMonth() + 2, 1).getTime()
-      ]
+        new Date(em.getFullYear(), em.getMonth() + 2, 1).getTime(),
+      ],
     })
 
     const copied = JSON.parse(JSON.stringify(targetEvents))

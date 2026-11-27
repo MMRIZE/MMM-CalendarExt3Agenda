@@ -1,15 +1,15 @@
-const NodeHelper = require("node_helper")
-const path = require("node:path")
-const fs = require("node:fs")
+const NodeHelper = require('node_helper')
+const path = require('node:path')
+const fs = require('node:fs')
 
 module.exports = NodeHelper.create({
-  start () {
+  start() {
     // MM v2.36.0+ serializes functions natively via __mmFunction but loses closure context.
     // This helper restores closure variables by extracting variable preamble from config.js
     // and injecting it when reconstructing functions on the frontend.
     // TODO: Remove when upstream MM adds closure variable support to function reviver.
     this.functionConfigs = []
-    this.variablePreamble = ""
+    this.variablePreamble = ''
     this.identifierFunctions = new Map()
     this.loadFunctionConfigs()
   },
@@ -26,30 +26,31 @@ module.exports = NodeHelper.create({
    *
    * Returns the preamble: "let myVar = {key: \"value\"}\nconst helpers = { ... }"
    */
-  extractVariablePreamble () {
+  extractVariablePreamble() {
     try {
       const configPath = path.resolve(
         global.root_path,
-        process.env.MM_CONFIG_FILE || "config/config.js"
+        process.env.MM_CONFIG_FILE || 'config/config.js',
       )
-      const configContent = fs.readFileSync(configPath, "utf-8")
+      const configContent = fs.readFileSync(configPath, 'utf-8')
 
       // Find where the config object starts (let/var/const config = {)
       const configMatch = configContent.match(/(let|var|const)\s+config\s*=/)
       if (!configMatch) {
-        return ""
+        return ''
       }
 
       const configStartIndex = configMatch.index
       // Get everything before the config declaration (the variable preamble)
       const preamble = configContent.substring(0, configStartIndex).trim()
       return preamble
-    } catch (error) {
+    }
+    catch (error) {
       console.warn(
         `[${this.name}] Could not extract variable preamble:`,
-        error.message
+        error.message,
       )
-      return ""
+      return ''
     }
   },
 
@@ -68,14 +69,14 @@ module.exports = NodeHelper.create({
    * Also extracts the variable preamble so that closure variables
    * (e.g., myVariable in eventTransformer) are available to the functions.
    */
-  loadFunctionConfigs () {
+  loadFunctionConfigs() {
     const functionKeys = [
-      "preProcessor",
-      "eventTransformer",
-      "eventFilter",
-      "eventSorter",
-      "eventPayload",
-      "weatherPayload"
+      'preProcessor',
+      'eventTransformer',
+      'eventFilter',
+      'eventSorter',
+      'eventPayload',
+      'weatherPayload',
     ]
 
     // Extract variable preamble once (used for all module instances)
@@ -84,7 +85,7 @@ module.exports = NodeHelper.create({
     try {
       const configPath = path.resolve(
         global.root_path,
-        process.env.MM_CONFIG_FILE || "config/config.js"
+        process.env.MM_CONFIG_FILE || 'config/config.js',
       )
       delete require.cache[require.resolve(configPath)]
       const userConfig = require(configPath)
@@ -94,32 +95,33 @@ module.exports = NodeHelper.create({
 
         const fnStrings = {}
         for (const key of functionKeys) {
-          if (typeof mod.config[key] === "function") {
+          if (typeof mod.config[key] === 'function') {
             fnStrings[key] = mod.config[key].toString()
           }
         }
         this.functionConfigs.push(fnStrings)
       }
-    } catch (error) {
+    }
+    catch (error) {
       console.warn(
         `[${this.name}] Could not load config functions:`,
-        error.message
+        error.message,
       )
     }
   },
 
-  socketNotificationReceived (notification, payload) {
-    if (notification === "CX3A_REGISTER") {
+  socketNotificationReceived(notification, payload) {
+    if (notification === 'CX3A_REGISTER') {
       const { identifier } = payload
       if (!this.identifierFunctions.has(identifier)) {
         const index = this.identifierFunctions.size
         this.identifierFunctions.set(identifier, this.functionConfigs[index] || {})
       }
-      this.sendSocketNotification("CX3A_FUNCTIONS_RESTORED", {
+      this.sendSocketNotification('CX3A_FUNCTIONS_RESTORED', {
         identifier,
         variablePreamble: this.variablePreamble,
-        functions: this.identifierFunctions.get(identifier)
+        functions: this.identifierFunctions.get(identifier),
       })
     }
-  }
+  },
 })
