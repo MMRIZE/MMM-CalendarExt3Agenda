@@ -32,9 +32,9 @@
   "homepage": "https://github.com/MMRIZE/MMM-CalendarExt3Agenda#readme",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@eslint/markdown": "^8.0.3",
-    "commit-and-tag-version": "^12.7.3",
-    "eslint": "^10.6.0",
-    "globals": "^17.7.0"
+    "@eslint/markdown": "^9.0.0",
+    "commit-and-tag-version": "^13.5.0",
+    "eslint": "^10.16.0",
+    "globals": "^17.14.0"
   }
 }
