@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "locale": {
+      "type": ["string", "array", "null"],
+      "items": { "type": "string" },
+      "description": "Locale identifier or locale preference list"
+    },
+    "calendarSet": {
+      "type": ["array", "null"],
+      "items": { "type": "string" },
+      "description": "Calendar names to display; null or an empty array includes all calendars"
+    },
+    "startDayIndex": {
+      "type": "integer",
+      "description": "First displayed day relative to today"
+    },
+    "endDayIndex": {
+      "type": "integer",
+      "description": "Last displayed day relative to today"
+    },
+    "onlyEventDays": {
+      "type": ["integer", "boolean"],
+      "minimum": 0,
+      "description": "Maximum number of event-containing days to show; 0 or false shows all days"
+    },
+    "instanceId": {
+      "type": ["string", "null"],
+      "description": "Unique identifier for a module instance"
+    },
+    "firstDayOfWeek": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "maximum": 6,
+      "description": "First weekday, where Sunday is 0"
+    },
+    "minimalDaysOfNewYear": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "maximum": 7,
+      "description": "Minimum days required in the first week of a year"
+    },
+    "cellDateOptions": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Intl.DateTimeFormat options for agenda day dates"
+    },
+    "eventTimeOptions": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Intl.DateTimeFormat options for event times"
+    },
+    "eventFilter": {
+      "description": "Callback that returns whether an event should be displayed"
+    },
+    "eventSorter": {
+      "description": "Callback that sorts regularized events"
+    },
+    "eventTransformer": {
+      "description": "Callback that transforms a regularized event"
+    },
+    "preProcessor": {
+      "description": "Callback that adjusts or rejects raw calendar event data"
+    },
+    "displayRepeatingCountTitle": {
+      "type": "boolean",
+      "description": "Allow repeating event titles to use their full available width"
+    },
+    "refreshInterval": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Interval in milliseconds for forced view refreshes"
+    },
+    "waitFetch": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Delay in milliseconds after the first calendar fetch"
+    },
+    "animationSpeed": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "DOM update animation duration in milliseconds"
+    },
+    "fontSize": {
+      "type": "string",
+      "description": "CSS font size for the agenda"
+    },
+    "useSymbol": {
+      "type": "boolean",
+      "description": "Display calendar event symbols"
+    },
+    "useWeather": {
+      "type": "boolean",
+      "description": "Display weather forecasts in the agenda"
+    },
+    "weatherLocationName": {
+      "type": ["string", "null"],
+      "description": "Weather location name used to filter updates"
+    },
+    "showMiniMonthCalendar": {
+      "type": "boolean",
+      "description": "Display the mini month calendar"
+    },
+    "showMiniMonthCalendarMonths": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6,
+      "description": "Number of months displayed in the mini calendar"
+    },
+    "miniMonthTitleOptions": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Intl.DateTimeFormat options for mini calendar titles"
+    },
+    "miniMonthWeekdayOptions": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Intl.DateTimeFormat options for mini calendar weekdays"
+    },
+    "weatherNotification": {
+      "type": "string",
+      "description": "Incoming notification containing weather forecasts"
+    },
+    "weatherPayload": {
+      "description": "Callback that converts an incoming weather payload"
+    },
+    "eventNotification": {
+      "type": "string",
+      "description": "Incoming notification containing calendar events"
+    },
+    "eventPayload": {
+      "description": "Callback that converts an incoming calendar event payload"
+    },
+    "useIconify": {
+      "type": "boolean",
+      "description": "Use Iconify symbols instead of Font Awesome symbols"
+    },
+    "weekends": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 6
+      },
+      "description": "Weekdays treated as weekends, where Sunday is 0"
+    },
+    "skipDuplicated": {
+      "type": "boolean",
+      "description": "Skip duplicate events with the same title and time span"
+    },
+    "relativeNamedDayStyle": {
+      "type": "string",
+      "enum": ["narrow", "short", "long"],
+      "description": "Style for relative day names"
+    },
+    "showMultidayEventsOnce": {
+      "type": "boolean",
+      "description": "Show each multiday event only on its first visible day"
+    },
+    "multidayRangeLabelOptions": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Intl.DateTimeFormat options for multiday event range labels"
+    }
+  }
+}
