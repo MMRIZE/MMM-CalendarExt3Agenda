@@ -222,7 +222,7 @@ Module.register('MMM-CalendarExt3Agenda', {
     this.sendSocketNotification("CX3A_REGISTER", { identifier: this.identifier })
 
     let _moduleLoaded = new Promise((resolve, reject) => {
-      import('/' + this.file('CX3_Shared/CX3_shared.mjs')).then((m) => {
+      import(new URL(this.file('CX3_Shared/CX3_shared.mjs'), document.baseURI).href).then((m) => {
         this.library = m
         //this.library.initModule(this)
         if (this.activeConfig.useIconify) this.library.prepareIconify()
