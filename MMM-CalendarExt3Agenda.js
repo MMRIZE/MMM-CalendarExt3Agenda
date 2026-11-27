@@ -222,7 +222,7 @@ Module.register('MMM-CalendarExt3Agenda', {
     this.sendSocketNotification("CX3A_REGISTER", { identifier: this.identifier })
 
     let _moduleLoaded = new Promise((resolve, reject) => {
-      import(new URL(this.file('CX3_Shared/CX3_shared.mjs'), document.baseURI).href).then((m) => {
+      import(new URL(this.file('CX3_Shared/CX3_shared.js'), document.baseURI).href).then((m) => {
         this.library = m
         //this.library.initModule(this)
         if (this.activeConfig.useIconify) this.library.prepareIconify()
@@ -237,7 +237,7 @@ Module.register('MMM-CalendarExt3Agenda', {
       this._domReady = resolve
     })
 
-    Promise.allSettled([_moduleLoaded, _domCreated, _functionsRestored]).then (() => {
+    Promise.all([_moduleLoaded, _domCreated, _functionsRestored]).then(() => {
       this._ready = true
       this.library.prepareMagic()
       //let {payload, sender} = result[1].value
@@ -245,6 +245,8 @@ Module.register('MMM-CalendarExt3Agenda', {
       setTimeout(() => {
         this.updateDom(this.activeConfig.animationSpeed)
       }, this.activeConfig.waitFetch)
+    }).catch((error) => {
+      Log.error('[CX3A] Module initialization failed:', error.message)
     })
   },
 
