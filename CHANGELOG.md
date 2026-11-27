@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.1.0](https://github.com/MMRIZE/MMM-CalendarExt3Agenda/compare/v2.0.5...v2.1.0) (2026-11-27)
+
+### Added
+
+* **config:** add module config schema ([65a31c0](https://github.com/MMRIZE/MMM-CalendarExt3Agenda/commit/65a31c0144ec3ab2c90bf854cce9af6fdc8ed749))
+
+### Fixed
+
+* respect basePath for shared module import ([12ca881](https://github.com/MMRIZE/MMM-CalendarExt3Agenda/commit/12ca8811efbed7d77b4bfd7a9e83e9867a34ddb4))
+
+### Chores
+
+* update devDependencies ([eb9bca3](https://github.com/MMRIZE/MMM-CalendarExt3Agenda/commit/eb9bca361dd9e225ca87fa5a295d7927f8de1031))
+* update Node.js setup action ([9e00429](https://github.com/MMRIZE/MMM-CalendarExt3Agenda/commit/9e00429a0c26096a8c6fec88fa455b4f35ba2874))
+* update submodule CX3_Shared ([019032a](https://github.com/MMRIZE/MMM-CalendarExt3Agenda/commit/019032ac409257ddc29ed048bd79c2988c5ed5e7))
+
 ## [2.0.5](https://github.com/MMRIZE/MMM-CalendarExt3Agenda/compare/v2.0.4...v2.0.5) (2026-07-06)
 
 
