@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.1.1](https://github.com/MMRIZE/MMM-CalendarExt3Agenda/compare/v2.1.0...v2.1.1) (2026-11-27)
+
+### Code Refactoring
+
+* add @stylistic/eslint-plugin and apply default rules ([8a37940](https://github.com/MMRIZE/MMM-CalendarExt3Agenda/commit/8a3794085c6ce040cd79e8f4ae225f248d19370c))
+* simplify module initialization ([0eb12a5](https://github.com/MMRIZE/MMM-CalendarExt3Agenda/commit/0eb12a57ba69c2ba4a660b2099a95065fc47f3dd))
+
 ## [2.1.0](https://github.com/MMRIZE/MMM-CalendarExt3Agenda/compare/v2.0.5...v2.1.0) (2026-11-27)
 
 ### Added
